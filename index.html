@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تدريبات: الاتحاد الأوروبي - مراحل البناء</title>
+    
+    <!-- استدعاء الخطوط من جوجل -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;700&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* المتغيرات والألوان (باستيل هادئة وداكنة للخطوط) */
+        :root {
+            --bg-color: #f4f9f9; /* باستيل سماوي فاتح جدا */
+            --primary-color: #2c3e50; /* أزرق داكن */
+            --secondary-color: #34495e;
+            --accent-color: #4a90e2; /* أزرق فاتح للأزرار */
+            --tab-bg: #e2e8f0;
+            --card-bg: #ffffff;
+            --success-bg: #e8f5e9;
+            --success-color: #2e7d32;
+            --error-bg: #ffebee;
+            --error-color: #c62828;
+            --text-main: #1a1a1a;
+            --text-muted: #555555;
+            --border-radius: 12px;
+        }
+
+        /* الإعدادات العامة */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Noto Naskh Arabic', serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.8;
+            font-size: 18px;
+        }
+
+        h1, h2, h3, h4, .readex-font {
+            font-family: 'Readex Pro', sans-serif;
+            color: var(--primary-color);
+        }
+
+        /* الترويسة */
+        .header-section {
+            background-color: var(--card-bg);
+            padding: 30px;
+            text-align: center;
+            border-bottom: 3px solid var(--accent-color);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+
+        .header-info {
+            display: inline-block;
+            text-align: center;
+            background: #eef2f5;
+            padding: 20px 40px;
+            border-radius: var(--border-radius);
+            border-bottom: 4px solid var(--accent-color);
+            font-size: 1.1rem;
+        }
+
+        .header-info p {
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        /* شريط التنقل (Tabs) */
+        .tabs-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            overflow: hidden;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            background-color: var(--tab-bg);
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 15px 20px;
+            border: none;
+            background: none;
+            font-family: 'Readex Pro', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--secondary-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .tab-btn:hover {
+            background-color: rgba(255,255,255,0.5);
+        }
+
+        .tab-btn.active {
+            background-color: var(--card-bg);
+            color: var(--accent-color);
+            border-bottom: 3px solid var(--accent-color);
+        }
+
+        .tab-btn svg {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+        }
+
+        /* المحتوى */
+        .content-container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* قسم الرئيسية */
+        .home-card {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        
+        .home-card h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--accent-color);
+        }
+
+        .home-card p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 20px auto;
+        }
+
+        /* قسم الأسئلة */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .score-badge {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-family: 'Readex Pro', sans-serif;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .question-card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            margin-bottom: 25px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+            border: 1px solid #eef2f5;
+        }
+
+        .question-text {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        /* أزرار الخيارات */
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        @media (min-width: 768px) {
+            .options-grid.two-cols {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .option-btn {
+            background-color: #f8fafc;
+            border: 2px solid #e2e8f0;
+            padding: 15px 20px;
+            border-radius: 8px;
+            font-family: 'Noto Naskh Arabic', serif;
+            font-size: 1.2rem;
+            text-align: right;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--accent-color);
+            background-color: #f0f7ff;
+        }
+
+        .option-btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .option-btn.correct {
+            background-color: var(--success-bg);
+            border-color: var(--success-color);
+            color: var(--success-color);
+            font-weight: bold;
+        }
+
+        .option-btn.wrong {
+            background-color: var(--error-bg);
+            border-color: var(--error-color);
+            color: var(--error-color);
+        }
+
+        /* التغذية الراجعة */
+        .feedback-box {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 8px;
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+
+        .feedback-box.show {
+            display: block;
+        }
+
+        .feedback-box.success {
+            background-color: var(--success-bg);
+            border-right: 5px solid var(--success-color);
+        }
+
+        .feedback-box.error {
+            background-color: var(--error-bg);
+            border-right: 5px solid var(--error-color);
+        }
+
+        .feedback-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Readex Pro', sans-serif;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .feedback-box.success .feedback-title { color: var(--success-color); }
+        .feedback-box.error .feedback-title { color: var(--error-color); }
+
+        .explanation {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- الترويسة الرئيسية -->
+    <header class="header-section">
+        <div class="header-info readex-font">
+            <p>إعداد الطالب/ آسر محمود</p>
+            <p>إشراف أ/ طارق عبد السلام</p>
+            <p>مدارس الفلاح</p>
+        </div>
+    </header>
+
+    <!-- شريط التنقل العلوي -->
+    <div class="tabs-container">
+        <nav class="tabs">
+            <button class="tab-btn active" onclick="openTab('home')">
+                <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+                الرئيسية
+            </button>
+            <button class="tab-btn" onclick="openTab('mcq')">
+                <svg viewBox="0 0 24 24"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/></svg>
+                الاختيار من متعدد
+            </button>
+            <button class="tab-btn" onclick="openTab('tf')">
+                <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.11 0 2-.9 2-2V5c0-1.1-.89-2-2-2zm-9 14l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                الصواب والخطأ
+            </button>
+        </nav>
+    </div>
+
+    <!-- حاوية المحتوى -->
+    <main class="content-container">
+
+        <!-- قسم 1: الرئيسية -->
+        <section id="home" class="tab-content active">
+            <div class="home-card">
+                <h2>مرحبًا بك في تدريبات درس (الاتحاد الأوروبي: مراحل البناء)</h2>
+                <p>مادة الجغرافيا الاقتصادية (أجا 102)</p>
+                <br>
+                <p>صُمم هذا التطبيق التفاعلي لمساعدتك على مراجعة وفهم مراحل تطور الاتحاد الأوروبي، والمؤسسات التابعة له، والاتفاقيات التي أسهمت في تشكيله.</p>
+                <p>يمكنك التنقل بحرية بين أقسام التدريبات من خلال الشريط العلوي، وستحصل على التقييم والتوضيح فوريًا بعد إجابة كل سؤال لتثبيت المعلومات.</p>
+                <br>
+                <p class="readex-font" style="color: var(--accent-color); font-weight: bold;">اختر قسمًا من الأعلى للبدء!</p>
+            </div>
+        </section>
+
+        <!-- قسم 2: الاختيار من متعدد -->
+        <section id="mcq" class="tab-content">
+            <div class="section-header">
+                <h2>أسئلة الاختيار من متعدد</h2>
+                <div class="score-badge">النتيجة: <span id="score-mcq">0</span> / 5</div>
+            </div>
+
+            <!-- سؤال 1 -->
+            <div class="question-card">
+                <div class="question-text">1. في أي عام تم توقيع معاهدة روما التي نتج عنها إنشاء السوق الأوروبية المشتركة؟</div>
+                <div class="options-grid two-cols">
+                    <button class="option-btn" onclick="checkAnswer(this, 'mcq', false, 'التوضيح: معاهدة روما التي أسست السوق الأوروبية المشتركة وُقّعت عام 1957م.')">أ) 1951م</button>
+                    <button class="option-btn" onclick="checkAnswer(this, 'mcq', true, 'التوضيح: إجابة موفقة، معاهدة روما الموقعة عام 1957م هي المعاهدة التأسيسية للسوق الأوروبية المشتركة.')">ب) 1957م</button>
+                    <button class="option-btn" onclick="checkAnswer(this, 'mcq', false, 'التوضيح: معاهدة روما التي أسست السوق الأوروبية المشتركة وُقّعت عام 1957م.')">ج) 1986م</button>
+                    <button class="option-btn" onclick="checkAnswer(this, 'mcq', false, 'التوضيح: معاهدة روما التي أسست السوق الأوروبية المشتركة وُقّعت عام 1957م.')">د) 1992م</button>
+                </div>
+                <div class="feedback-box"></div>
+            </div>
+
+            <!-- سؤال 2 -->
+            <div class="question-card">
+                <div class="question-text">2. ما هي المعاهدة التي مهّدت لتحويل البناء الأوروبي من "سوق مشتركة" إلى "الاتحاد الاقتصادي والنقدي"؟</div>
+                <div class="options-grid two-cols">
+                    <button class="option-btn" onclick="checkAnswer(this, 'mcq', false, 'التوضيح: معاهدة ماستريخت الموقعة عام 1992م هي التي حققت الاتحاد الاقتصادي والنقدي.')">أ) معاهدة باريس</button>
+                    <button class="option-btn" onclick="checkAnswer(this, 'mcq', false, 'التوضيح: معاهدة ماستريخت الموقعة عام 1992م هي التي حققت الاتحاد الاقتصادي والنقدي.')">ب) معاهدة روما</button>
+                    <button class="option-btn" onclick="checkAnswer(this, 'mcq', true, 'التوضيح: إجابة موفقة، تم توقيع معاهدة ماستريخت في فبراير 1992م وتضمنت التحول إلى الاتحاد الاقتصادي والنقدي وتغيير المسمى إلى الاتحاد الأوروبي.')">ج) معاهدة ماستريخت</button>
+                    <button class="option-btn" onclick="checkAnswer(this, 'mcq', false, 'التوضيح: معاهدة ماستريخت الموقعة عام 1992م هي التي حققت الاتحاد الاقتصادي والنقدي.')">د) الدستور الأوروبي</button>
+                </div>
+                <div class="feedback-box"></div>
+            </div>
+
+            <!-- سؤال 3 -->
+            <div class="question-card">
+                <div class="question-text">3. أي من المؤسسات التالية يختص بتمويل السياسة الزراعية المشتركة للاتحاد؟</div>
+                <div class="options-grid two-cols">
+                    <button class="option-btn" onclick="checkAnswer(this, 'mcq', false, 'التوضيح: الصندوق الأوروبي للتوجيه والضمان الزراعي هو المسؤول عن تمويل السياسة الزراعية المشتركة.')">أ) المصرف الأوروبي للاستثمار</button>
+                    <button class="option-btn" onclick="checkAnswer(this, 'mcq', false, 'التوضيح: الصندوق الأوروبي للتوجيه والضمان الزراعي هو المسؤول عن تمويل السياسة الزراعية المشتركة.')">ب) الصندوق الاجتماعي الأوروبي</button>
+                    <button class="option-btn" onclick="checkAnswer(this, 'mcq', false, 'التوضيح: الصندوق الأوروبي للتوجيه والضمان الزراعي هو المسؤول عن تمويل السياسة الزراعية المشتركة.')">ج) المجلس الاقتصادي والاجتماعي</button>
+                    <button class="option-btn" onclick="checkAnswer(this, 'mcq', true, 'التوضيح: إجابة موفقة، الصندوق الأوروبي للتوجيه والضمان الزراعي هو المؤسسة المالية المختصة بتمويل السياسة الزراعية المشتركة.')">د) الصندوق الأوروبي للتوجيه والضمان الزراعي</button>
+                </div>
+                <div class="feedback-box"></div>
+            </div>
+
+            <!-- سؤال 4 -->
+            <div class="question-card">
+                <div class="question-text">4. في أي عام تم إصدار العملة الأوروبية الموحدة (اليورو) لتتداول رسميًا؟</div>
+                <div class="options-grid two-cols">
+                    <button class="option-btn" onclick="checkAnswer(this, 'mcq', false, 'التوضيح: تم إصدار اليورو في يناير من عام 1999م لضمان النفوذ النقدي للاتحاد في العالم.')">أ) 1992م</button>
+                    <button class="option-btn" onclick="checkAnswer(this, 'mcq', true, 'التوضيح: إجابة موفقة، قرر الاتحاد الأوروبي إصدار عملة موحدة (اليورو) في يناير 1999م لتصمد أمام العملات الأخرى كالدولار.')">ب) 1999م</button>
+                    <button class="option-btn" onclick="checkAnswer(this, 'mcq', false, 'التوضيح: تم إصدار اليورو في يناير من عام 1999م لضمان النفوذ النقدي للاتحاد في العالم.')">ج) 2004م</button>
+                    <button class="option-btn" onclick="checkAnswer(this, 'mcq', false, 'التوضيح: تم إصدار اليورو في يناير من عام 1999م لضمان النفوذ النقدي للاتحاد في العالم.')">د) 2016م</button>
+                </div>
+                <div class="feedback-box"></div>
+            </div>
+
+            <!-- سؤال 5 -->
+            <div class="question-card">
+                <div class="question-text">5. ما الهدف الرئيسي من إنشاء "الصندوق الاجتماعي الأوروبي"؟</div>
+                <div class="options-grid two-cols">
+                    <button class="option-btn" onclick="checkAnswer(this, 'mcq', true, 'التوضيح: إجابة موفقة، الصندوق الاجتماعي الأوروبي يقدم تسهيلات في مجال استخدام الأيدي العاملة.')">أ) تقديم تسهيلات في مجال استخدام الأيدي العاملة</button>
+                    <button class="option-btn" onclick="checkAnswer(this, 'mcq', false, 'التوضيح: الصندوق الاجتماعي الأوروبي يقدم تسهيلات في مجال استخدام الأيدي العاملة.')">ب) تمويل السياسة الزراعية</button>
+                    <button class="option-btn" onclick="checkAnswer(this, 'mcq', false, 'التوضيح: الصندوق الاجتماعي الأوروبي يقدم تسهيلات في مجال استخدام الأيدي العاملة.')">ج) تشجيع الحوار بين النقابات وأرباب العمل</button>
+                    <button class="option-btn" onclick="checkAnswer(this, 'mcq', false, 'التوضيح: الصندوق الاجتماعي الأوروبي يقدم تسهيلات في مجال استخدام الأيدي العاملة.')">د) إصدار العملة الموحدة</button>
+                </div>
+                <div class="feedback-box"></div>
+            </div>
+        </section>
+
+        <!-- قسم 3: الصواب والخطأ -->
+        <section id="tf" class="tab-content">
+            <div class="section-header">
+                <h2>أسئلة الصواب والخطأ</h2>
+                <div class="score-badge">النتيجة: <span id="score-tf">0</span> / 5</div>
+            </div>
+
+            <!-- سؤال 1 -->
+            <div class="question-card">
+                <div class="question-text">1. من أهداف السوق الأوروبية المشتركة توحيد السياسة التجارية بإيجاد تعرفة جمركية موحدة للسلع المستوردة.</div>
+                <div class="options-grid two-cols">
+                    <button class="option-btn" onclick="checkAnswer(this, 'tf', true, 'التوضيح: إجابة موفقة، إيجاد تعرفة جمركية موحدة وتوحيد السياسة التجارية من الأهداف الرئيسية التي وضعتها بلدان السوق لنفسها.')">صواب</button>
+                    <button class="option-btn" onclick="checkAnswer(this, 'tf', false, 'التوضيح: العبارة صحيحة، فمن أهداف السوق توحيد السياسة التجارية وإيجاد تعرفة جمركية موحدة للسلع المستوردة من خارج الاتحاد.')">خطأ</button>
+                </div>
+                <div class="feedback-box"></div>
+            </div>
+
+            <!-- سؤال 2 -->
+            <div class="question-card">
+                <div class="question-text">2. أُنشئت المجموعة الأوروبية للفحم والفولاذ عام 1951م بموجب معاهدة روما.</div>
+                <div class="options-grid two-cols">
+                    <button class="option-btn" onclick="checkAnswer(this, 'tf', false, 'التوضيح: العبارة خاطئة، المجموعة الأوروبية للفحم والفولاذ (1951) أُنشئت بموجب معاهدة (باريس)، بينما معاهدة روما (1957) أسست السوق الأوروبية المشتركة.')">صواب</button>
+                    <button class="option-btn" onclick="checkAnswer(this, 'tf', true, 'التوضيح: إجابة موفقة، المجموعة الأوروبية للفحم والفولاذ أُنشئت بموجب معاهدة باريس عام 1951م، وليس روما.')">خطأ</button>
+                </div>
+                <div class="feedback-box"></div>
+            </div>
+
+            <!-- سؤال 3 -->
+            <div class="question-card">
+                <div class="question-text">3. نجحت فكرة الوحدة الأوروبية فورًا دون أن تصطدم بأي خصائص وطنية لدول أوروبا.</div>
+                <div class="options-grid two-cols">
+                    <button class="option-btn" onclick="checkAnswer(this, 'tf', false, 'التوضيح: العبارة خاطئة، يذكر النص بوضوح أن فكرة الوحدة الأوروبية اصطدمت بالخصائص الوطنية الكثيرة للبلدان، وتم تجاوزها تدريجيًا.')">صواب</button>
+                    <button class="option-btn" onclick="checkAnswer(this, 'tf', true, 'التوضيح: إجابة موفقة، واجهت الوحدة الأوروبية تحديات واصطدمت بالخصائص الوطنية الكثيرة للدول قبل أن تنجح تدريجيًا.')">خطأ</button>
+                </div>
+                <div class="feedback-box"></div>
+            </div>
+
+            <!-- سؤال 4 -->
+            <div class="question-card">
+                <div class="question-text">4. تضمنت اتفاقية ماستريخت في الجانب السياسي اتباع سياسة خارجية مشتركة وتوسيع صلاحيات البرلمان الأوروبي.</div>
+                <div class="options-grid two-cols">
+                    <button class="option-btn" onclick="checkAnswer(this, 'tf', true, 'التوضيح: إجابة موفقة، نصت معاهدة ماستريخت في شقها السياسي على اتباع سياسة خارجية مشتركة، وتطبيق سياسة دفاع موحدة، وتوسيع صلاحيات البرلمان.')">صواب</button>
+                    <button class="option-btn" onclick="checkAnswer(this, 'tf', false, 'التوضيح: العبارة صحيحة، فمن البنود السياسية لاتفاقية ماستريخت اتباع سياسة خارجية ودفاعية مشتركة وتوسيع صلاحيات البرلمان.')">خطأ</button>
+                </div>
+                <div class="feedback-box"></div>
+            </div>
+
+            <!-- سؤال 5 -->
+            <div class="question-card">
+                <div class="question-text">5. المجلس الاقتصادي والاجتماعي هو مؤسسة تهتم بتمويل السياسات الأوروبية وتقريب اقتصاديات الدول.</div>
+                <div class="options-grid two-cols">
+                    <button class="option-btn" onclick="checkAnswer(this, 'tf', false, 'التوضيح: العبارة خاطئة، دور المجلس الاقتصادي والاجتماعي هو (التشجيع على الحوار بين فرقاء العمل كالنّقابات وأرباب العمل)، أما تقريب الاقتصاديات فيسهم فيه المصرف الأوروبي للاستثمار.')">صواب</button>
+                    <button class="option-btn" onclick="checkAnswer(this, 'tf', true, 'التوضيح: إجابة موفقة، المجلس الاقتصادي والاجتماعي يشجع على الحوار بين فرقاء العمل، بينما المصرف الأوروبي للاستثمار هو من يسهم في التقريب بين اقتصاديات الدول.')">خطأ</button>
+                </div>
+                <div class="feedback-box"></div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- الأكواد البرمجية (JavaScript) -->
+    <script>
+        // كائن لتخزين درجات كل قسم
+        const scores = {
+            mcq: 0,
+            tf: 0
+        };
+
+        // دالة التنقل بين التبويبات
+        function openTab(tabId) {
+            // إخفاء كل المحتوى
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => {
+                content.classList.remove('active');
+            });
+
+            // إزالة التفعيل من كل الأزرار
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // تفعيل المحتوى والزر المطلوب
+            document.getElementById(tabId).classList.add('active');
+            event.currentTarget.classList.add('active');
+            
+            // التمرير لأعلى بسلاسة
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // أيقونات للتغذية الراجعة
+        const svgSuccess = `<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>`;
+        const svgError = `<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5 13.59L15.59 17 12 13.41 8.41 17 7 15.59 10.59 12 7 8.41 8.41 7 12 10.59 15.59 7 17 8.41 13.41 12 17 15.59z"/></svg>`;
+
+        // دالة فحص الإجابة وعرض التغذية الراجعة فورًا
+        function checkAnswer(buttonElement, sectionId, isCorrect, explanationText) {
+            // الحاوية الأساسية للسؤال
+            const questionCard = buttonElement.closest('.question-card');
+            const allButtons = questionCard.querySelectorAll('.option-btn');
+            const feedbackBox = questionCard.querySelector('.feedback-box');
+
+            // تعطيل جميع الأزرار في هذا السؤال لمنع تغيير الإجابة
+            allButtons.forEach(btn => {
+                btn.disabled = true;
+            });
+
+            // معالجة الإجابة والتنسيق
+            if (isCorrect) {
+                buttonElement.classList.add('correct');
+                feedbackBox.className = 'feedback-box success show';
+                feedbackBox.innerHTML = `
+                    <div class="feedback-title">
+                        ${svgSuccess} إجابة صحيحة
+                    </div>
+                    <div class="explanation">${explanationText}</div>
+                `;
+                
+                // تحديث الدرجة للقسم الخاص بالسؤال
+                scores[sectionId]++;
+                document.getElementById(`score-${sectionId}`).innerText = scores[sectionId];
+
+            } else {
+                buttonElement.classList.add('wrong');
+                feedbackBox.className = 'feedback-box error show';
+                feedbackBox.innerHTML = `
+                    <div class="feedback-title">
+                        ${svgError} إجابة خاطئة
+                    </div>
+                    <div class="explanation">${explanationText}</div>
+                `;
+                
+                // تظليل الإجابة الصحيحة لتوضيحها للطالب
+                allButtons.forEach(btn => {
+                    // الاعتماد على النص الموجود في دالة onclick لمعرفة الزر الصحيح (يحتوي على true)
+                    if (btn.getAttribute('onclick').includes('true')) {
+                        btn.style.borderColor = "var(--success-color)";
+                        btn.style.color = "var(--success-color)";
+                        btn.style.backgroundColor = "var(--success-bg)";
+                    }
+                });
+            }
+        }
+    </script>
+</body>
+</html>
